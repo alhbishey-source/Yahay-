@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>مجمع جديب | زينة السيارات - ذمار</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cairo', sans-serif; background: #0a0a0a; color: #eee; scroll-behavior: smooth; direction: rtl; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+
+        .container { max-width: 1400px; margin: auto; padding: 0 30px; }
+        header { background: rgba(0,0,0,0.95); backdrop-filter: blur(12px); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid #d4af37; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; flex-wrap: wrap; }
+        .logo h1 { font-size: 1.8rem; background: linear-gradient(135deg,#d4af37,#f9e281); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo p { font-size: 12px; color: #aaa; }
+        
+        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; flex-wrap: wrap; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 600; transition: 0.3s; cursor: pointer; }
+        .nav-links a:hover { color: #d4af37; }
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-btn { background: transparent; color: white; padding: 10px 20px; font-size: 1rem; font-weight: 600; border: 1px solid #d4af37; border-radius: 40px; cursor: pointer; transition: 0.3s; font-family: inherit; }
+        .dropdown-btn:hover { background: #d4af37; color: black; }
+        .dropdown-content { display: none; position: absolute; top: 45px; right: 0; background: #1a1a1a; min-width: 220px; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.5); z-index: 100; border: 1px solid #d4af37; }
+        .dropdown-content a { color: white; padding: 12px 20px; text-decoration: none; display: block; transition: 0.2s; border-radius: 20px; cursor: pointer; }
+        .dropdown-content a:hover { background: #d4af37; color: black; }
+        .dropdown:hover .dropdown-content { display: block; }
+        
+        .admin-btn { background: #d4af37; color: black !important; padding: 8px 20px; border-radius: 30px; }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; color: #d4af37; }
+
+        .btn { background: #d4af37; padding: 12px 32px; border-radius: 40px; color: black; font-weight: bold; border: none; cursor: pointer; transition: 0.3s; font-family: inherit; display: inline-block; text-decoration: none; }
+        .btn:hover { background: #f5c542; transform: scale(1.02); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .hero { margin-top: 80px; min-height: 90vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg') center/cover; display: flex; align-items: center; text-align: center; }
+        .hero h1 { font-size: 3.5rem; }
+        .gold { color: #d4af37; }
+        .location-badge { background: #d4af37; color: black; padding: 8px 20px; border-radius: 30px; display: inline-block; margin-top: 15px; font-weight: bold; }
+
+        .video-showcase { background: #070707; padding: 80px 0; text-align: center; }
+        .video-wrapper { max-width: 900px; margin: auto; border-radius: 35px; overflow: hidden; border: 3px solid #d4af37; }
+        .video-wrapper video { width: 100%; display: block; }
+
+        .services-section { padding: 80px 0; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 15px; }
+        .section-title span { color: #d4af37; }
+        .divider { width: 100px; height: 3px; background: #d4af37; margin: 0 auto 50px; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 35px; }
+        .service-card, .product-card { background: #121212; border-radius: 30px; overflow: hidden; transition: 0.3s; border: 1px solid #2a2a2a; cursor: pointer; }
+        .service-card:hover, .product-card:hover { transform: translateY(-8px); border-color: #d4af37; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .card-img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 25px; }
+        .card-content h3 { font-size: 1.3rem; margin-bottom: 10px; color: #d4af37; }
+        .price { color: #d4af37; font-size: 1.1rem; font-weight: bold; margin: 10px 0; }
+        .badge { background: #d4af37; color: black; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; display: inline-block; margin-top: 5px; }
+
+        .detail-page { padding: 120px 0 80px; background: #0a0a0a; min-height: 100vh; }
+        .detail-video { width: 100%; max-width: 800px; margin: 30px auto; display: block; border-radius: 30px; border: 3px solid #d4af37; }
+        .detail-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; margin: 40px 0; }
+        .detail-gallery img { width: 100%; height: 180px; object-fit: cover; border-radius: 20px; cursor: pointer; border: 2px solid #2a2a2a; transition: 0.3s; }
+        .detail-gallery img:hover { transform: scale(1.02); border-color: #d4af37; }
+        .detail-desc { background: #111; padding: 35px; border-radius: 30px; line-height: 1.8; font-size: 1.1rem; margin: 30px 0; }
+        .back-btn { background: #333; padding: 10px 25px; border-radius: 30px; color: white; border: none; cursor: pointer; margin-bottom: 30px; font-family: inherit; }
+
+        .gallery-section { background: #0c0c0c; padding: 80px 0; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        .gallery-item img { width: 100%; height: 220px; object-fit: cover; border-radius: 25px; cursor: pointer; border: 2px solid #2a2a2a; transition: 0.3s; }
+        .gallery-item img:hover { transform: scale(1.02); border-color: #d4af37; }
+
+        .admin-panel { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.96); z-index: 2000; display: none; overflow-y: auto; direction: rtl; }
+        .admin-content { max-width: 1200px; margin: 50px auto; background: #111; padding: 40px; border-radius: 50px; border: 2px solid #d4af37; }
+        .admin-content h2, .admin-content h3 { color: #d4af37; margin-bottom: 20px; }
+        .admin-form input, .admin-form textarea { width: 100%; padding: 14px; margin: 12px 0; background: #222; border: none; border-radius: 50px; color: white; font-family: inherit; }
+        .admin-form textarea { border-radius: 25px; }
+        .close-admin { position: absolute; top: 20px; left: 30px; font-size: 2rem; cursor: pointer; color: #d4af37; background: none; border: none; }
+        .admin-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .admin-table th, .admin-table td { border: 1px solid #333; padding: 12px; text-align: center; }
+        .admin-table img { width: 50px; height: 50px; object-fit: cover; border-radius: 10px; }
+        .delete-btn { background: #dc3545; color: white; border: none; padding: 5px 15px; border-radius: 20px; cursor: pointer; }
+        .edit-btn { background: #d4af37; color: black; border: none; padding: 5px 15px; border-radius: 20px; cursor: pointer; margin-left: 8px; }
+        .success-msg { background: #28a745; color: white; padding: 12px; border-radius: 10px; text-align: center; margin: 15px 0; display: none; font-weight: bold; }
+        .error-msg { background: #dc3545; color: white; padding: 12px; border-radius: 10px; text-align: center; margin: 15px 0; display: none; font-weight: bold; }
+
+        .whatsapp-float { position: fixed; bottom: 25px; right: 25px; background: #25d366; padding: 15px; border-radius: 50%; z-index: 99; font-size: 2rem; color: white; box-shadow: 0 2px 10px black; }
+        footer { background: black; text-align: center; padding: 35px; }
+
+        @media (max-width: 800px) {
+            .menu-icon { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; text-align: center; padding: 20px 0; }
+            .nav-links.active { display: flex; }
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.8rem; }
+            .dropdown-content { position: static; width: 100%; margin-top: 10px; }
+            .admin-content { margin: 20px; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo"><h1>🚗 مجمع جديب</h1><p>ذمار - الدائري الغربي</p></div>
+            <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="showHome()">الرئيسية</a></li>
+                <li><a onclick="showServicesPage()">خدماتنا</a></li>
+                <li><a onclick="showProductsPage()">المنتجات</a></li>
+                <li><a onclick="showGalleryPage()">معرض الأعمال</a></li>
+                <li><a onclick="showContactPage()">اتصل بنا</a></li>
+                <li class="dropdown">
+                    <button class="dropdown-btn"><i class="fas fa-car"></i> خدمة سريعة ▼</button>
+                    <div class="dropdown-content" id="quickServicesMenu"></div>
+                </li>
+                <li><a id="openAdminBtn" class="admin-btn"><i class="fas fa-user-cog"></i> إدارة</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<!-- الصفحة الرئيسية -->
+<div id="homePage">
+    <div class="hero">
+        <div class="container">
+            <h1>مجمع <span class="gold">جديب</span> لزينة السيارات</h1>
+            <p style="font-size:1.2rem; margin:20px 0;">📍 محافظة ذمار - الدائري الغربي - اليمن</p>
+            <p style="font-size:1rem;">🔧 تظليل زجاج • شاشات فيديو • تنجيد • أضائات • تجريس • قطع غيار</p>
+            <div class="location-badge"><i class="fas fa-map-marker-alt"></i> مجمع جديب - الدائري الغربي - ذمار</div>
+            <button class="btn" onclick="showServicesPage()">استعرض خدماتنا <i class="fas fa-arrow-down"></i></button>
+        </div>
+    </div>
+
+    <!-- قسم الفيديو الرئيسي -->
+    <div class="video-showcase">
+        <div class="container">
+            <h2 class="section-title"><span>فيديو</span> أعمال مجمع جديب</h2>
+            <div class="divider"></div>
+            <div class="video-wrapper">
+                <video id="mainVideo" controls autoplay muted loop poster="https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg">
+                    <source id="videoSource" src="" type="video/mp4">
+                    متصفحك لا يدعم تشغيل الفيديو
+                </video>
+            </div>
+            <p style="margin-top:20px; color:#d4af37;">شاهد كيف نحول سيارتك إلى تحفة فنية</p>
+        </div>
+    </div>
+</div>
+
+<!-- صفحة الخدمات -->
+<div id="servicesPage" style="display:none;">
+    <section class="services-section">
+        <div class="container">
+            <h2 class="section-title">خدمات <span>التركيب والتزين</span></h2>
+            <div class="divider"></div>
+            <div class="services-grid" id="servicesGrid"></div>
+        </div>
+    </section>
+</div>
+
+<!-- صفحة المنتجات -->
+<div id="productsPage" style="display:none;">
+    <section class="services-section">
+        <div class="container">
+            <h2 class="section-title">المنتجات <span>التي نبيعها</span></h2>
+            <div class="divider"></div>
+            <div class="services-grid" id="productsGrid"></div>
+        </div>
+    </section>
+</div>
+
+<!-- صفحة معرض الأعمال -->
+<div id="galleryPage" style="display:none;">
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">معرض <span>أعمالنا</span></h2>
+            <div class="divider"></div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+    </section>
+</div>
+
+<!-- صفحة اتصل بنا -->
+<div id="contactPage" style="display:none;">
+    <section style="padding: 120px 0 80px;">
+        <div class="container">
+            <h2 class="section-title">تواصل <span>معنا</span></h2>
+            <div class="divider"></div>
+            <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+                <div style="flex:1; background:#111; padding:35px; border-radius:40px;">
+                    <i class="fas fa-map-pin"></i><h3>موقعنا</h3><p>اليمن - محافظة ذمار - الدائري الغربي</p>
+                    <i class="fas fa-phone"></i><p>+967 77 123 4567</p>
+                    <i class="fab fa-whatsapp"></i><p>+967 77 987 6543</p>
+                    <i class="fas fa-clock"></i><p>السبت - الخميس 9ص - 10م</p>
+                </div>
+                <div style="flex:1; background:#111; padding:35px; border-radius:40px;">
+                    <h3>أرسل استفسارك</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="الاسم" required style="width:100%; padding:15px; margin:10px 0; background:#222; border:none; border-radius:50px; color:white;">
+                        <input type="email" placeholder="البريد" style="width:100%; padding:15px; margin:10px 0; background:#222; border:none; border-radius:50px; color:white;">
+                        <textarea rows="4" placeholder="تفاصيل استفسارك..." style="width:100%; padding:15px; margin:10px 0; background:#222; border:none; border-radius:25px; color:white;"></textarea>
+                        <button type="submit" class="btn" style="width:100%;">إرسال</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div id="detailPage" class="detail-page" style="display:none;"></div>
+
+<!-- لوحة التحكم -->
+<div id="adminPanel" class="admin-panel">
+    <div class="admin-content">
+        <button class="close-admin" id="closeAdminBtn"><i class="fas fa-times"></i></button>
+        <h2><i class="fas fa-cogs"></i> لوحة إدارة مجمع جديب</h2>
+        
+        <div id="successMsg" class="success-msg"></div>
+        <div id="errorMsg" class="error-msg"></div>
+        
+        <!-- قسم تغيير الفيديو الرئيسي -->
+        <h3>🎬 تغيير فيديو الشاشة الرئيسية</h3>
+        <div class="admin-form">
+            <input type="file" id="mainVideoFile" accept="video/*">
+            <small class="gold">اختر فيديو MP4 من جهازك (يفضل حجم أقل من 20 ميجابايت)</small><br><br>
+            <button id="updateMainVideoBtn" class="btn">📹 تحديث الفيديو الرئيسي</button>
+            <button id="resetMainVideoBtn" class="btn" style="background:#555; margin-right:10px;">🔄 استعادة الفيديو الافتراضي</button>
+        </div>
+        
+        <h3>➕ إضافة خدمة جديدة (تركيب)</h3>
+        <div class="admin-form">
+            <input type="text" id="newServiceName" placeholder="اسم الخدمة">
+            <textarea id="newServiceDesc" placeholder="وصف الخدمة التفصيلي"></textarea>
+            <input type="text" id="newServicePrice" placeholder="السعر">
+            <input type="file" id="newServiceVideo" accept="video/*"><br>
+            <input type="file" id="newServiceImages" accept="image/*" multiple><br>
+            <button id="addServiceBtn" class="btn">➕ إضافة خدمة</button>
+            <button id="clearFormBtn" class="btn" style="background:#555;">🗑️ مسح الحقول</button>
+        </div>
+        
+        <h3>🛒 إضافة منتج جديد (معروض للبيع)</h3>
+        <div class="admin-form">
+            <input type="text" id="newProductName" placeholder="اسم المنتج">
+            <textarea id="newProductDesc" placeholder="وصف المنتج"></textarea>
+            <input type="text" id="newProductPrice" placeholder="السعر">
+            <input type="file" id="newProductImage" accept="image/*"><br>
+            <button id="addProductBtn" class="btn">➕ إضافة منتج</button>
+        </div>
+        
+        <h3>➕ إضافة صورة لمعرض الأعمال</h3>
+        <div class="admin-form">
+            <input type="file" id="newGalleryImage" accept="image/*"><br>
+            <button id="addGalleryBtn" class="btn">📷 إضافة صورة</button>
+        </div>
+        
+        <h3>📋 الخدمات الحالية</h3>
+        <div id="servicesAdminList"></div>
+        
+        <h3>📦 المنتجات الحالية</h3>
+        <div id="productsAdminList"></div>
+        
+        <h3>📸 صور المعرض</h3>
+        <div id="galleryAdminList" style="display:flex; flex-wrap:wrap; gap:15px;"></div>
+    </div>
+</div>
+
+<a href="https://wa.me/967771234567" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<footer><p>© 2025 مجمع جديب - ذمار، الدائري الغربي | جميع خدمات زينة السيارات والمنتجات</p></footer>
+
+<script>
+    // تحويل الملفات
+    function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = error => reject(error);
+        });
+    }
+    
+    async function filesToBase64Array(files) {
+        let arr = [];
+        for(let f of files) arr.push(await fileToBase64(f));
+        return arr;
+    }
+
+    // ====================== إدارة الفيديو الرئيسي ======================
+    let mainVideoBase64 = localStorage.getItem('jdeeb_main_video') || '';
+    const defaultVideoUrl = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
+    
+    function loadMainVideo() {
+        const videoSource = document.getElementById('videoSource');
+        const mainVideo = document.getElementById('mainVideo');
+        if(mainVideoBase64 && mainVideoBase64 !== '') {
+            videoSource.src = mainVideoBase64;
+        } else {
+            videoSource.src = defaultVideoUrl;
+        }
+        mainVideo.load();
+        mainVideo.play().catch(e => console.log('التشغيل التلقائي يحتاج تفاعل'));
+    }
+    
+    document.getElementById('updateMainVideoBtn').onclick = async() => {
+        const file = document.getElementById('mainVideoFile').files[0];
+        if(!file) { showMessage('الرجاء اختيار فيديو أولاً', false); return; }
+        if(file.size > 50 * 1024 * 1024) { showMessage('حجم الفيديو كبير جداً (الحد الأقصى 50 ميجابايت)', false); return; }
+        
+        const btn = document.getElementById('updateMainVideoBtn');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الرفع...';
+        btn.disabled = true;
+        
+        try {
+            mainVideoBase64 = await fileToBase64(file);
+            localStorage.setItem('jdeeb_main_video', mainVideoBase64);
+            loadMainVideo();
+            showMessage('✓ تم تحديث الفيديو الرئيسي بنجاح');
+        } catch(e) { showMessage('حدث خطأ أثناء رفع الفيديو', false); }
+        finally { btn.innerHTML = '📹 تحديث الفيديو الرئيسي'; btn.disabled = false; }
+    };
+    
+    document.getElementById('resetMainVideoBtn').onclick = () => {
+        localStorage.removeItem('jdeeb_main_video');
+        mainVideoBase64 = '';
+        loadMainVideo();
+        showMessage('✓ تم استعادة الفيديو الافتراضي');
+    };
+
+    // ====================== البيانات ======================
+    let services = [];
+    let products = [];
+    let galleryImages = [];
+
+    function showMessage(msg, isSuccess = true) {
+        const successDiv = document.getElementById('successMsg');
+        const errorDiv = document.getElementById('errorMsg');
+        if(isSuccess) {
+            successDiv.textContent = msg;
+            successDiv.style.display = 'block';
+            setTimeout(() => successDiv.style.display = 'none', 3000);
+        } else {
+            errorDiv.textContent = msg;
+            errorDiv.style.display = 'block';
+            setTimeout(() => errorDiv.style.display = 'none', 3000);
+        }
+    }
+
+    function saveAll() {
+        localStorage.setItem('jdeeb_services_v2', JSON.stringify(services));
+        localStorage.setItem('jdeeb_products_v2', JSON.stringify(products));
+        localStorage.setItem('jdeeb_gallery_v2', JSON.stringify(galleryImages));
+    }
+    
+    function loadAll() {
+        const s = localStorage.getItem('jdeeb_services_v2'); if(s) services = JSON.parse(s);
+        const p = localStorage.getItem('jdeeb_products_v2'); if(p) products = JSON.parse(p);
+        const g = localStorage.getItem('jdeeb_gallery_v2'); if(g) galleryImages = JSON.parse(g);
+        
+        // الخدمات الافتراضية
+        if(services.length === 0) {
+            services = [
+                { id: "s1", type: "service", name: "تركيب شنب رياضي", desc: "تركيب شنب رياضي (جناح خلفي) لتحسين الشكل والديناميكية الهوائية. متوفر لجميع أنواع السيارات.", price: "يحدد حسب النوع", video: "", images: ["https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg"] },
+                { id: "s2", type: "service", name: "تركيب ليد متحرك لاصق", desc: "تركيب ليد متحرك (DRL) بلون وحركة متعددة. تحكم لاسلكي، مقاوم للماء، تركيب سهل بدون حفر.", price: "25$", video: "", images: ["https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg"] },
+                { id: "s3", type: "service", name: "حماية داخلية ألماني - وكالة", desc: "حماية داخلية ألماني أصلي بضمان 5 سنوات. حماية للطبلون، الأبواب، المقاعد من الخدوش والتلف.", price: "150$", video: "", images: ["https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg"] },
+                { id: "s4", type: "service", name: "تركيب فلاش نجدة (5 قطع)", desc: "تركيب فلاشات نجدة احترافية. عدة أشكال وألوان، 5 قطع تعمل بالتحكم عن بعد.", price: "40$", video: "", images: ["https://images.pexels.com/photos/1084036/pexels-photo-1084036.jpeg"] },
+                { id: "s5", type: "service", name: "تركيب سمكة رياضية", desc: "تركيب جناح سمكة رياضي على صندوق السيارة الخلفي. يصنع من الكربون فايبر عالي الجودة.", price: "80$", video: "", images: ["https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg"] },
+                { id: "s6", type: "service", name: "تركيب نياكل (NIACL) أي علامة", desc: "تركيب شعارات نياكل حصرية. يمكن تخصيص أي علامة تجارية أو اسم حسب طلبك.", price: "15$", video: "", images: ["https://images.pexels.com/photos/1035108/pexels-photo-1035108.jpeg"] }
+            ];
+            saveAll();
+        }
+        
+        // المنتجات الافتراضية
+        if(products.length === 0) {
+            products = [
+                { id: "p1", type: "product", name: "أضائات داخلية LED", desc: "إضاءة داخلية LED ديناميكية بعدة ألوان. تحكم عن بعد، تغيير لون مع الموسيقى. تركيب سهل.", price: "12$", image: "https://images.pexels.com/photos/1084036/pexels-photo-1084036.jpeg" },
+                { id: "p2", type: "product", name: "أضائات خارجية LED", desc: "مصابيح أمامية LED بقوة عالية، إضاءة نهارية DRL، مصابيح ضباب ليد. جودة عالية.", price: "35$", image: "https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg" },
+                { id: "p3", type: "product", name: "جهاز حكومي (رادار/كاشف)", desc: "جهاز كشف الرادار والحكومي. يكتشف الكاميرات والرادارات من مسافة بعيدة. انذار صوتي وضوئي.", price: "50$", image: "https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg" },
+                { id: "p4", type: "product", name: "ليد متحرك لاصق", desc: "شريط ليد متحرك للسيارة. قابل للتركيب على الصدام أو الشبك الأمامي. برمجة حركات متعددة.", price: "18$", image: "https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg" },
+                { id: "p5", type: "product", name: "فلاش نجدة (5 قطع)", desc: "5 فلاشات نجدة بقوة عالية. عدة أوضاع (وميض، ثابت، فلاش). مقاومة للماء والغبار.", price: "30$", image: "https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg" },
+                { id: "p6", type: "product", name: "سمكة رياضية (جناح)", desc: "جناح خلفي رياضي (سمكة) مصنوع من الألمنيوم أو الكربون. يناسب جميع السيارات.", price: "45$", image: "https://images.pexels.com/photos/1035108/pexels-photo-1035108.jpeg" },
+                { id: "p7", type: "product", name: "نياكل (NIACL) أي علامة", desc: "شعارات نياكل حصرية. يمكن طباعة أي علامة أو اسم أو شعار حسب الطلب.", price: "10$", image: "https://images.pexels.com/photos/1084036/pexels-photo-1084036.jpeg" },
+                { id: "p8", type: "product", name: "ليد تحكم جوال (بلوتوث)", desc: "شريط ليد متحرك يتحكم به عبر الجوال (بلوتوث). ملايين الألوان، مؤثرات ضوئية متعددة.", price: "22$", image: "https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg" }
+            ];
+            saveAll();
+        }
+        
+        if(galleryImages.length === 0) {
+            galleryImages = ["https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg","https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg","https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg","https://images.pexels.com/photos/1084036/pexels-photo-1084036.jpeg"];
+            saveAll();
+        }
+    }
+
+    function renderServices() {
+        const grid = document.getElementById('servicesGrid');
+        if(!grid) return;
+        grid.innerHTML = '';
+        services.forEach(service => {
+            const card = document.createElement('div');
+            card.className = 'service-card';
+            card.onclick = () => showItemDetail('service', service.id);
+            card.innerHTML = `<img src="${service.images[0]}" class="card-img" onerror="this.src='https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg'"><div class="card-content"><h3>🔧 ${escapeHtml(service.name)}</h3><p>${escapeHtml(service.desc.substring(0,80))}...</p><div class="price">💰 ${escapeHtml(service.price)}</div><div class="badge">خدمة تركيب</div></div>`;
+            grid.appendChild(card);
+        });
+        
+        // تحديث القائمة المنسدلة
+        const quickMenu = document.getElementById('quickServicesMenu');
+        if(quickMenu) {
+            quickMenu.innerHTML = '';
+            [...services, ...products].forEach(item => {
+                const a = document.createElement('a');
+                a.innerHTML = `<i class="fas ${item.type === 'service' ? 'fa-wrench' : 'fa-tag'}"></i> ${escapeHtml(item.name)}`;
+                a.onclick = (e) => { e.preventDefault(); showItemDetail(item.type, item.id); };
+                quickMenu.appendChild(a);
+            });
+        }
+    }
+
+    function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        if(!grid) return;
+        grid.innerHTML = '';
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.onclick = () => showItemDetail('product', product.id);
+            card.innerHTML = `<img src="${product.image}" class="card-img" onerror="this.src='https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg'"><div class="card-content"><h3>🛒 ${escapeHtml(product.name)}</h3><p>${escapeHtml(product.desc.substring(0,80))}...</p><div class="price">💰 ${escapeHtml(product.price)}</div><div class="badge">معروض للبيع</div></div>`;
+            grid.appendChild(card);
+        });
+    }
+
+    function renderGallery() {
+        const grid = document.getElementById('galleryGrid');
+        if(!grid) return;
+        grid.innerHTML = '';
+        galleryImages.forEach(img => {
+            const div = document.createElement('div');
+            div.className = 'gallery-item';
+            div.innerHTML = `<img src="${img}" onerror="this.src='https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg'" onclick="window.open(this.src)">`;
+            grid.appendChild(div);
+        });
+    }
+
+    function showItemDetail(type, id) {
+        const item = type === 'service' ? services.find(s => s.id === id) : products.find(p => p.id === id);
+        if(!item) return;
+        
+        let imagesHtml = '';
+        const imagesArray = item.images || [item.image];
+        imagesArray.forEach(img => {
+            imagesHtml += `<img src="${img}" onerror="this.src='https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg'" onclick="window.open(this.src)">`;
+        });
+        
+        let videoHtml = '';
+        if(item.video && item.video !== '') {
+            videoHtml = `<video class="detail-video" controls src="${item.video}"></video>`;
+        } else {
+            videoHtml = `<div class="location-badge" style="text-align:center; margin:20px auto; display:table; background:#555;">🎥 فيديو الخدمة قيد الإضافة قريباً</div>`;
+        }
+        
+        const detailPage = document.getElementById('detailPage');
+        detailPage.innerHTML = `
+            <div class="container">
+                <button class="back-btn" onclick="backToPrevious()"><i class="fas fa-arrow-right"></i> العودة</button>
+                <h1 style="color:#d4af37; text-align:center;">${escapeHtml(item.name)}</h1>
+                ${type === 'service' ? videoHtml : ''}
+                <div class="detail-gallery">${imagesHtml}</div>
+                <div class="detail-desc">
+                    <p><strong>📝 الوصف:</strong> ${escapeHtml(item.desc)}</p>
+                    <p style="margin-top:15px;"><strong>💰 السعر:</strong> ${escapeHtml(item.price)}</p>
+                    <p style="margin-top:15px;"><strong>📍 الموقع:</strong> مجمع جديب - الدائري الغربي - ذمار - اليمن</p>
+                    ${item.type === 'product' ? '<p style="margin-top:15px;"><strong>📦 متوفر في المخزون:</strong> نعم</p>' : ''}
+                </div>
+                <div style="text-align:center; margin-top:30px;">
+                    <a href="https://wa.me/967771234567?text=أريد%20طلب%20${encodeURIComponent(item.name)}" class="btn" target="_blank"><i class="fab fa-whatsapp"></i> اطلب عبر واتساب</a>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('homePage').style.display = 'none';
+        document.getElementById('servicesPage').style.display = 'none';
+        document.getElementById('productsPage').style.display = 'none';
+        document.getElementById('galleryPage').style.display = 'none';
+        document.getElementById('contactPage').style.display = 'none';
+        detailPage.style.display = 'block';
+        window.scrollTo(0,0);
+    }
+
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    let lastPage = 'home';
+    function showHome() { lastPage='home'; document.getElementById('homePage').style.display='block'; document.getElementById('servicesPage').style.display='none'; document.getElementById('productsPage').style.display='none'; document.getElementById('galleryPage').style.display='none'; document.getElementById('contactPage').style.display='none'; document.getElementById('detailPage').style.display='none'; }
+    function showServicesPage() { lastPage='services'; document.getElementById('homePage').style.display='none'; document.getElementById('servicesPage').style.display='block'; document.getElementById('productsPage').style.display='none'; document.getElementById('galleryPage').style.display='none'; document.getElementById('contactPage').style.display='none'; document.getElementById('detailPage').style.display='none'; renderServices(); }
+    function showProductsPage() { lastPage='products'; document.getElementById('homePage').style.display='none'; document.getElementById('servicesPage').style.display='none'; document.getElementById('productsPage').style.display='block'; document.getElementById('galleryPage').style.display='none'; document.getElementById('contactPage').style.display='none'; document.getElementById('detailPage').style.display='none'; renderProducts(); }
+    function showGalleryPage() { lastPage='gallery'; document.getElementById('homePage').style.display='none'; document.getElementById('servicesPage').style.display='none'; document.getElementById('productsPage').style.display='none'; document.getElementById('galleryPage').style.display='block'; document.getElementById('contactPage').style.display='none'; document.getElementById('detailPage').style.display='none'; renderGallery(); }
+    function showContactPage() { lastPage='contact'; document.getElementById('homePage').style.display='none'; document.getElementById('servicesPage').style.display='none'; document.getElementById('productsPage').style.display='none'; document.getElementById('galleryPage').style.display='none'; document.getElementById('contactPage').style.display='block'; document.getElementById('detailPage').style.display='none'; }
+    function backToPrevious() { if(lastPage==='home') showHome(); else if(lastPage==='services') showServicesPage(); else if(lastPage==='products') showProductsPage(); else if(lastPage==='gallery') showGalleryPage(); else showHome(); }
+
+    function renderAdminLists() {
+        let sHtml = '<table class="admin-table"><thead><tr><th>#</th><th>الخدمة</th><th>السعر</th><th></th> </thead><tbody>';
+        services.forEach((s, i) => { sHtml += `<tr><td>${i+1}<td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.price)}</td><td><button class="edit-btn" onclick="editItem('service','${s.id}')">تعديل</button><button class="delete-btn" onclick="deleteItem('service','${s.id}')">حذف</button></td></tr>`; });
+        sHtml += '</tbody></table>';
+        document.getElementById('servicesAdminList').innerHTML = sHtml || '<p>لا توجد خدمات</p>';
+        
+        let pHtml = '<table class="admin-table"><thead><tr><th>#</th><th>المنتج</th><th>السعر</th><th></th> </thead><tbody>';
+        products.forEach((p, i) => { pHtml += `<tr><td>${i+1}</td><td>${escapeHtml(p.name)}</td><td>${escapeHtml(p.price)}</td><td><button class="edit-btn" onclick="editItem('product','${p.id}')">تعديل</button><button class="delete-btn" onclick="deleteItem('product','${p.id}')">حذف</button></td></tr>`; });
+        pHtml += '</tbody></table>';
+        document.getElementById('productsAdminList').innerHTML = pHtml || '<p>لا توجد منتجات</p>';
+        
+        let gHtml = '';
+        galleryImages.forEach((img, idx) => {
+            gHtml += `<div style="position:relative;"><img src="${img}" style="width:80px; height:80px; object-fit:cover; border-radius:10px;"><button onclick="deleteGalleryImage(${idx})" style="position:absolute; top:-5px; right:-5px; background:red; color:white; border:none; border-radius:50%; width:20px; cursor:pointer;">✕</button></div>`;
+        });
+        document.getElementById('galleryAdminList').innerHTML = gHtml || '<p>لا توجد صور</p>';
+    }
+    
+    window.deleteItem = (type, id) => {
+        if(confirm('هل أنت متأكد من الحذف؟')){
+            if(type === 'service') services = services.filter(s => s.id !== id);
+            else products = products.filter(p => p.id !== id);
+            saveAll();
+            renderServices(); renderProducts(); renderAdminLists();
+            showMessage('✓ تم الحذف بنجاح');
+        }
+    };
+    
+    window.deleteGalleryImage = (idx) => {
+        if(confirm('هل أنت متأكد من حذف الصورة؟')){
+            galleryImages.splice(idx,1);
+            saveAll(); renderGallery(); renderAdminLists();
+            showMessage('✓ تم حذف الصورة');
+        }
+    };
+    
+    window.editItem = (type, id) => {
+        const item = type === 'service' ? services.find(s => s.id === id) : products.find(p => p.id === id);
+        if(item) {
+            document.getElementById('newServiceName').value = item.name;
+            document.getElementById('newServiceDesc').value = item.desc;
+            document.getElementById('newServicePrice').value = item.price;
+            deleteItem(type, id);
+            showMessage('✏️ قم بتعديل البيانات ثم أضف مرة أخرى');
+        }
+    };
+    
+    // إضافة خدمة
+    let isAdding = false;
+    document.getElementById('addServiceBtn').onclick = async() => {
+        if(isAdding) return;
+        isAdding = true;
+        const btn = document.getElementById('addServiceBtn');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري...';
+        btn.disabled = true;
+        try {
+            let name = document.getElementById('newServiceName').value.trim();
+            if(!name) { showMessage('الرجاء إدخال اسم الخدمة', false); isAdding=false; btn.innerHTML='➕ إضافة خدمة'; btn.disabled=false; return; }
+            let desc = document.getElementById('newServiceDesc').value.trim();
+            let price = document.getElementById('newServicePrice').value.trim();
+            let videoFile = document.getElementById('newServiceVideo').files[0];
+            let imageFiles = document.getElementById('newServiceImages').files;
+            let videoBase64 = videoFile ? await fileToBase64(videoFile) : '';
+            let imagesBase64 = imageFiles.length ? await filesToBase64Array(imageFiles) : ["https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg"];
+            services.push({ id: Date.now().toString(), type: 'service', name, desc: desc || "خدمة مميزة", price: price || "يحدد لاحقاً", video: videoBase64, images: imagesBase64 });
+            saveAll(); renderServices(); renderAdminLists();
+            showMessage(`✓ تمت إضافة الخدمة "${name}"`);
+            document.getElementById('newServiceName').value = ''; document.getElementById('newServiceDesc').value = ''; document.getElementById('newServicePrice').value = '';
+            document.getElementById('newServiceVideo').value = ''; document.getElementById('newServiceImages').value = '';
+        } catch(e) { showMessage('حدث خطأ', false); }
+        finally { isAdding=false; btn.innerHTML='➕ إضافة خدمة'; btn.disabled=false; }
+    };
+    
+    // إضافة منتج
+    document.getElementById('addProductBtn').onclick = async() => {
+        let name = document.getElementById('newProductName').value.trim();
+        if(!name) { showMessage('الرجاء إدخال اسم المنتج', false); return; }
+        let desc = document.getElementById('newProductDesc').value.trim();
+        let price = document.getElementById('newProductPrice').value.trim();
+        let imgFile = document.getElementById('newProductImage').files[0];
+        let imgBase64 = imgFile ? await fileToBase64(imgFile) : "https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg";
+        products.push({ id: Date.now().toString(), type: 'product', name, desc: desc || "منتج مميز", price: price || "يحدد لاحقاً", image: imgBase64 });
+        saveAll(); renderProducts(); renderAdminLists();
+        showMessage(`✓ تمت إضافة المنتج "${name}"`);
+        document.getElementById('newProductName').value = ''; document.getElementById('newProductDesc').value = ''; document.getElementById('newProductPrice').value = ''; document.getElementById('newProductImage').value = '';
+    };
+    
+    // إضافة صورة للمعرض
+    document.getElementById('addGalleryBtn').onclick = async() => {
+        let file = document.getElementById('newGalleryImage').files[0];
+        if(file) { let base64 = await fileToBase64(file); galleryImages.push(base64); saveAll(); renderGallery(); renderAdminLists(); showMessage('✓ تمت إضافة الصورة'); }
+        else showMessage('اختر صورة أولاً', false);
+    };
+    
+    document.getElementById('clearFormBtn').onclick = () => {
+        document.getElementById('newServiceName').value = '';
+        document.getElementById('newServiceDesc').value = '';
+        document.getElementById('newServicePrice').value = '';
+        document.getElementById('newServiceVideo').value = '';
+        document.getElementById('newServiceImages').value = '';
+        showMessage('✓ تم مسح الحقول');
+    };
+    
+    document.getElementById('openAdminBtn').onclick = () => { let p = prompt('🔐 كلمة المرور:'); if(p === '123456') { document.getElementById('adminPanel').style.display = 'block'; renderAdminLists(); document.body.style.overflow = 'hidden'; } else if(p) showMessage('كلمة المرور غير صحيحة', false); };
+    document.getElementById('closeAdminBtn').onclick = () => { document.getElementById('adminPanel').style.display = 'none'; document.body.style.overflow = 'auto'; };
+    document.getElementById('menuToggle').onclick = () => document.getElementById('navLinks').classList.toggle('active');
+    document.getElementById('contactForm').onsubmit = (e) => { e.preventDefault(); showMessage('✓ تم إرسال استفسارك'); e.target.reset(); };
+    
+    loadAll(); renderServices(); renderProducts(); renderGallery(); loadMainVideo(); showHome();
+    window.showHome = showHome; window.showServicesPage = showServicesPage; window.showProductsPage = showProductsPage;
+    window.showGalleryPage = showGalleryPage; window.showContactPage = showContactPage; window.backToPrevious = backToPrevious;
+</script>
+</body>
+</html>
